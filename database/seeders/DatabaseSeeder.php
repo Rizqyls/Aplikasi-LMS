@@ -17,7 +17,7 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
-        User::factory()->createMany(
+        User::factory()->createMany([
             [
                 'nomor_induk' => '12345',
                 'name' => 'Test User',
@@ -44,6 +44,6 @@ class DatabaseSeeder extends Seeder
                 'role' => 'tendik',
                 'is_active' => true,
             ]
-        );
+        ]);
     }
 }
