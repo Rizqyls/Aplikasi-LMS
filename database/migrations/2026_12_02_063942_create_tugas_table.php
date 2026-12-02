@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('tugas', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('kelas_id')->constrained('kelas')->cascadeOnDelete();
+            $table->string('judul');
+            $table->text('instruksi')->nullable();
+            $table->string('file_soal')->nullable();
+            $table->dateTime('deadline');
             $table->timestamps();
         });
     }

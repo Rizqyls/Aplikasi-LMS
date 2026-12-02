@@ -13,7 +13,11 @@ return new class extends Migration
     {
         Schema::create('materis', function (Blueprint $table) {
             $table->id();
-            $table->timestamps();
+            $table->foreignId('kelas_id')->constrained('kelas')->cascadeOnDelete();
+            $table->string('judul');
+            $table->text('deskripsi')->nullable();
+            $table->string('file_materi'); // kalau ada file materi, simpan nama file di sini
+            $table->timestamps('created_at');
         });
     }
 

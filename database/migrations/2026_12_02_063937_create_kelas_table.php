@@ -13,6 +13,10 @@ return new class extends Migration
     {
         Schema::create('kelas', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('dosen_id')->constrained('users')->cascadeOnDelete();
+            $table->string('nama_kelas');
+            $table->string('kode_token', 6)->unique(); // token 6 karakter untuk join kelas (FR-06)
+            $table->text('deskripsi')->nullable();
             $table->timestamps();
         });
     }

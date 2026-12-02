@@ -11,9 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('pengumpulans', function (Blueprint $table) {
+        Schema::create('pendaftaran_kelas', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('kelas_id')->constrained('kelas')->cascadeOnDelete();
+            $table->foreignId('mahasiswa_id')->constrained('users')->cascadeOnDelete();
             $table->timestamps();
+
+            $table->unique(['kelas_id', 'mahasiswa_id']);
         });
     }
 
@@ -22,6 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('pengumpulans');
+        Schema::dropIfExists('pendaftaran_kelas');
     }
 };

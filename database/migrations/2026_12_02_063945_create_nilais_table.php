@@ -13,7 +13,11 @@ return new class extends Migration
     {
         Schema::create('nilais', function (Blueprint $table) {
             $table->id();
-            $table->timestamps();
+            $table->foreignId('pengumpulan_tugas_id')->constrained('pengumpulan_tugas')->cascadeOnDelete();
+            $table->unsignedTinyInteger('nilai')->nullable(); // 0-100, divalidasi di aplikasi
+            $table->text('feedback')->nullable();
+            $table->timestamp('dinilai_at')->nullable();
+            $table->timestamps('created_at');
         });
     }
 
