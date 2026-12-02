@@ -3,6 +3,7 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use App\Notifications\SinauResetPasswordNotification;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
@@ -41,5 +42,13 @@ class User extends Authenticatable
             'dosen' => 'dosen.dashboard',
             default => 'mahasiswa.dashboard',
         };
+    }
+
+    /**
+     * Send the password reset notification using LMS Sinau template.
+     */
+    public function sendPasswordResetNotification(#[\SensitiveParameter] $token): void
+    {
+        $this->notify(new SinauResetPasswordNotification($token));
     }
 }

@@ -155,6 +155,9 @@
                                 Ingat sesi saya
                             </label>
                         </div>
+                        <a href="{{ route('password.request') }}" class="small fw-semibold text-decoration-none" style="color: var(--sinau-primary-accent);">
+                            Lupa Password?
+                        </a>
                     </div>
 
                     <div class="d-grid">
