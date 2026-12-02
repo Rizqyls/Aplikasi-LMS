@@ -47,7 +47,7 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->dropColumn(['role', 'nomor_induk', 'program_studi', 'is_active']);
+            $table->dropColumn(['role', 'nomor_induk', 'email_verified_at', 'program_studi', 'is_active']);
         });
         Schema::dropIfExists('users');
         Schema::dropIfExists('password_reset_tokens');

@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('kelas_id')->constrained('kelas')->cascadeOnDelete();
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
             $table->text('pesan');
-            $table->timestamps('created_at', 'updated_at');
+            $table->timestamps();
         });
     }
 

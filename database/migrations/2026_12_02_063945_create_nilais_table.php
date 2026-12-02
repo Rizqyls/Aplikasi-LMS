@@ -17,7 +17,7 @@ return new class extends Migration
             $table->unsignedTinyInteger('nilai')->nullable(); // 0-100, divalidasi di aplikasi
             $table->text('feedback')->nullable();
             $table->timestamp('dinilai_at')->nullable();
-            $table->timestamps('created_at');
+            $table->timestamps();
         });
     }
 

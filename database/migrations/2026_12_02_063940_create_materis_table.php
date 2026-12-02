@@ -16,8 +16,8 @@ return new class extends Migration
             $table->foreignId('kelas_id')->constrained('kelas')->cascadeOnDelete();
             $table->string('judul');
             $table->text('deskripsi')->nullable();
-            $table->string('file_materi'); // kalau ada file materi, simpan nama file di sini
-            $table->timestamps('created_at');
+            $table->string('file_materi')->nullable(); // kalau ada file materi, simpan nama file di sini
+            $table->timestamps();
         });
     }
 
