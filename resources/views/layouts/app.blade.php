@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,6 +14,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="{{ asset('css/sinau-auth.css') }}" rel="stylesheet">
 </head>
+
 <body class="sinau-app-body">
     <div class="d-flex">
         <!-- Sidebar Desktop -->
@@ -58,8 +60,7 @@
                         data-bs-toggle="offcanvas"
                         data-bs-target="#mobileSidebar"
                         aria-controls="mobileSidebar"
-                        aria-label="Buka menu navigasi"
-                    >
+                        aria-label="Buka menu navigasi">
                         <i class="bi bi-list fs-5" aria-hidden="true"></i>
                     </button>
                     <div>
@@ -114,7 +115,10 @@
             </form>
         </div>
     </div>
-
+    <footer class="sinau-footer text-center pb-4 px-3">
+        &copy; {{ date('Y') }} LMS Sinau &ndash; Universitas Jenderal Achmad Yani (UNJANI)
+    </footer>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 </body>
+
 </html>
