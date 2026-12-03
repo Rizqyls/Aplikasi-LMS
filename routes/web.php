@@ -35,25 +35,27 @@ Route::post('/logout', [AuthController::class, 'logout'])
     ->name('logout');
 
 Route::middleware(['auth', 'role:tendik'])->group(function () {
-    Route::get('/tendik/dashboard', fn () => view('dashboard.index', [
+    Route::get('/tendik/dashboard', fn() => view('dashboard.index', [
         'title' => 'Dashboard Tendik',
     ]))->name('tendik.dashboard');
 });
 
 Route::middleware(['auth', 'role:dosen'])->group(function () {
-    Route::get('/dosen/dashboard', fn () => view('dashboard.index', [
+    Route::get('/dosen/dashboard', fn() => view('dashboard.index', [
         'title' => 'Dashboard Dosen',
     ]))->name('dosen.dashboard');
 });
 
 Route::middleware(['auth', 'role:mahasiswa'])->group(function () {
-    Route::get('/mahasiswa/dashboard', fn () => view('dashboard.index', [
+    Route::get('/mahasiswa/dashboard', fn() => view('dashboard.index', [
         'title' => 'Dashboard Mahasiswa',
     ]))->name('mahasiswa.dashboard');
 });
 
 Route::get('/login', function () {
-    return view('login');
+    return view('auth.login', [
+        'title' => 'Login',
+    ]);
 })->name('login');
 
 Route::get('/dashboard', function () {
