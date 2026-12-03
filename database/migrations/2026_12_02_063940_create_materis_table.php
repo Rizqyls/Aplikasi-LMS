@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('judul');
             $table->text('deskripsi')->nullable();
             $table->string('file_materi'); // kalau ada file materi, simpan nama file di sini
+            $table->string('file_materi')->nullable(); // kalau ada file materi, simpan nama file di sini
             $table->timestamps();
         });
     }
