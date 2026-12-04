@@ -1,0 +1,216 @@
+:root {
+    --sinau-primary: #1E3A8A;
+    --sinau-primary-accent: #0D6EFD;
+    --sinau-success: #10B981;
+    --sinau-danger: #EF4444;
+    --sinau-warning: #F59E0B;
+    --sinau-bg: #F1F5F9;
+    --sinau-surface: #FFFFFF;
+    --sinau-border: #E2E8F0;
+    --sinau-text: #0F172A;
+    --sinau-muted: #64748B;
+}
+
+body.sinau-auth-body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--sinau-bg);
+    color: var(--sinau-text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.sinau-topbar {
+    background-color: var(--sinau-primary);
+    color: #FFFFFF;
+    border-bottom: 3px solid var(--sinau-primary-accent);
+}
+
+.sinau-topbar-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+}
+
+.sinau-auth-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+.sinau-login-card {
+    width: 100%;
+    max-width: 440px;
+    background-color: var(--sinau-surface);
+    border: 1px solid var(--sinau-border);
+    border-radius: 0.875rem;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    overflow: hidden;
+}
+
+.sinau-card-accent {
+    height: 5px;
+    background: linear-gradient(90deg, var(--sinau-primary) 0%, var(--sinau-primary-accent) 100%);
+}
+
+.sinau-brand-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    background-color: #EFF6FF;
+    color: var(--sinau-primary);
+    border: 1px solid #BFDBFE;
+    font-weight: 700;
+    font-size: 0.875rem;
+    letter-spacing: 0.03em;
+}
+
+.sinau-logo-img {
+    max-height: 64px;
+    width: auto;
+    object-fit: contain;
+}
+
+.sinau-login-title {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--sinau-text);
+}
+
+.sinau-login-subtitle {
+    font-size: 0.875rem;
+    color: var(--sinau-muted);
+}
+
+.sinau-form-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #1E293B;
+}
+
+.sinau-input-group .form-control {
+    padding: 0.7rem 0.9rem;
+    font-size: 0.95rem;
+    border-color: #CBD5E1;
+}
+
+.sinau-input-group .form-control:focus {
+    border-color: var(--sinau-primary-accent);
+    box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+}
+
+.sinau-toggle-password {
+    border-color: #CBD5E1;
+    color: var(--sinau-muted);
+    background-color: #F8FAFC;
+    min-width: 46px;
+}
+
+.sinau-toggle-password:hover,
+.sinau-toggle-password:focus-visible {
+    color: var(--sinau-primary);
+    background-color: #EFF6FF;
+    border-color: var(--sinau-primary-accent);
+}
+
+.btn-sinau-primary {
+    background-color: var(--sinau-primary);
+    border-color: var(--sinau-primary);
+    color: #FFFFFF;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.95rem;
+    transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
+}
+
+.btn-sinau-primary:hover,
+.btn-sinau-primary:focus-visible {
+    background-color: #172E6E;
+    border-color: #172E6E;
+    color: #FFFFFF;
+}
+
+.btn-sinau-primary:disabled {
+    background-color: #475569;
+    border-color: #475569;
+    opacity: 0.85;
+}
+
+.sinau-alert-danger {
+    background-color: #FEF2F2;
+    border: 1px solid #FECACA;
+    border-left: 4px solid var(--sinau-danger);
+    color: #991B1B;
+}
+
+.sinau-alert-success {
+    background-color: #ECFDF5;
+    border: 1px solid #A7F3D0;
+    border-left: 4px solid var(--sinau-success);
+    color: #065F46;
+}
+
+.sinau-help-box {
+    background-color: #F8FAFC;
+    border-top: 1px solid var(--sinau-border);
+    font-size: 0.85rem;
+    color: var(--sinau-muted);
+}
+
+.sinau-footer {
+    font-size: 0.8rem;
+    color: var(--sinau-muted);
+}
+
+/* Dashboard & Layout Styles */
+body.sinau-app-body {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--sinau-bg);
+    color: var(--sinau-text);
+    min-height: 100vh;
+}
+
+.sinau-sidebar {
+    width: 260px;
+    background-color: var(--sinau-primary);
+    color: #FFFFFF;
+    min-height: 100vh;
+}
+
+.sinau-sidebar .nav-link {
+    color: rgba(255, 255, 255, 0.82);
+    border-radius: 0.5rem;
+    padding: 0.65rem 0.9rem;
+    font-weight: 500;
+    font-size: 0.92rem;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.sinau-sidebar .nav-link:hover,
+.sinau-sidebar .nav-link.active {
+    background-color: rgba(255, 255, 255, 0.14);
+    color: #FFFFFF;
+}
+
+.sinau-app-header {
+    background-color: #FFFFFF;
+    border-bottom: 1px solid var(--sinau-border);
+}
+
+@media (max-width: 575.98px) {
+    .sinau-login-card {
+        border-radius: 0.75rem;
+    }
+
+    .sinau-login-title {
+        font-size: 1.2rem;
+    }
+}
