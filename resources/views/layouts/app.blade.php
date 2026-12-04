@@ -178,5 +178,8 @@
             new bootstrap.Toast(el).show();
         });
     </script>
+    <footer class="sinau-footer text-center pb-4 px-3">
+        &copy; {{ date('Y') }} LMS Sinau &ndash; Universitas Jenderal Achmad Yani (UNJANI)
+    </footer>
 </body>
 </html>

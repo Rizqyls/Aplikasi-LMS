@@ -13,14 +13,13 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('identity_number', 30)->unique()->comment('NIM/NIDN/NIP');
-            $table->string('name', 150);
-            $table->string('email', 100)->unique();
+            $table->string('nomor_induk')->nullable()->unique(); // NIM untuk mahasiswa, NIDN/NIP untuk dosen dan tenaga kependidikan
+            $table->string('name');
+            $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
-            $table->enum('role', ['tendik', 'dosen', 'mahasiswa'])->default('mahasiswa')->index('idx_users_role');
-            $table->string('study_program', 100)->default('Teknik Informatika');
-            $table->string('phone', 20)->nullable();
+            $table->enum('role', ['tendik', 'dosen', 'mahasiswa'])->default('mahasiswa');
+            $table->string('program_studi')->nullable();
             $table->boolean('is_active')->default(true);
             $table->rememberToken();
             $table->timestamps();
