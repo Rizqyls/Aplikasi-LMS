@@ -18,7 +18,7 @@
         <div class="container text-center">
             <span class="sinau-topbar-title">
                 <i class="bi bi-mortarboard-fill me-2" aria-hidden="true"></i>
-                LMS &ldquo; &ndash; UNBUD
+                LMS &ndash; UNBUD
             </span>
         </div>
     </header>
