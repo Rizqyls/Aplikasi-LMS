@@ -10,7 +10,7 @@
 @section('content')
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h1 class="h5 fw-bold mb-0">Daftar Penugasan</h1>
-        <a href="{{ route('dosen.assignments.create') }}" class="btn btn-sinau-primary btn-sm">+ Buat Tugas Baru</a>
+        <a href="{{ route('dosen.assignments.create') }}" class="btn btn-sinau-primary btn-sm">Buat Tugas Baru</a>
     </div>
 
     <div class="card border-0 shadow-sm">

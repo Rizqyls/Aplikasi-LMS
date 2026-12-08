@@ -8,7 +8,7 @@
         <div class="card-body p-4">
             <h1 class="h5 fw-bold mb-2">Selamat datang, {{ auth()->user()->name }}</h1>
             <p class="text-muted mb-3">
-                Anda masuk ke Portal LMS Sinau UNJANI sebagai
+                Anda masuk ke Portal LMS UNBUD sebagai
                 <span class="fw-semibold text-uppercase">{{ auth()->user()->role }}</span>.
             </p>
             <div class="alert alert-info mb-0 small">

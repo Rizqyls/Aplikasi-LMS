@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Masuk ke Portal Sinau — LMS Sinau UNBUD</title>
+    <title>Masuk ke Portal Sinau — LMS UNBUD</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +18,7 @@
         <div class="container text-center">
             <span class="sinau-topbar-title">
                 <i class="bi bi-mortarboard-fill me-2" aria-hidden="true"></i>
-                LMS &ldquo;SINAU&rdquo; &ndash; UNBUD
+                LMS &ldquo; &ndash; UNBUD
             </span>
         </div>
     </header>
