@@ -16,7 +16,7 @@
     <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
         <h1 class="h5 fw-bold mb-0">Beranda Akademik Mahasiswa</h1>
         <button type="button" class="btn btn-sinau-primary btn-sm" data-bs-toggle="modal" data-bs-target="#joinClassModal">
-            <i class="bi bi-plus-lg me-1" aria-hidden="true"></i> + Gabung Kelas (Token)
+            <i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Gabung Kelas (Token)
         </button>
     </div>
 

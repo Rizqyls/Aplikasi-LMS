@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Dashboard') — LMS Sinau UNJANI</title>
+    <title>@yield('title', 'Dashboard') — LMS Sinau UNBUD</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,7 +26,7 @@
                 <i class="bi bi-mortarboard-fill fs-4" aria-hidden="true"></i>
                 <div>
                     <div class="fw-bold lh-sm">LMS SINAU</div>
-                    <small class="text-white-50">UNJANI</small>
+                    <small class="text-white-50">UNBUD</small>
                 </div>
             </div>
 
@@ -179,7 +179,7 @@
         });
     </script>
     <footer class="sinau-footer text-center pb-4 px-3">
-        &copy; {{ date('Y') }} LMS Sinau &ndash; Universitas Jenderal Achmad Yani (UNJANI)
+        &copy; {{ date('Y') }} LMS Sinau &ndash; Universitas Budiman (UNBUD). 
     </footer>
 </body>
 </html>

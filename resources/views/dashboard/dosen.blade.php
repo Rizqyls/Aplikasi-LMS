@@ -7,7 +7,7 @@
     <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
         <h1 class="h5 fw-bold mb-0">Ringkasan Akademik Dosen</h1>
         <a href="{{ route('dosen.classrooms.create') }}" class="btn btn-sinau-primary btn-sm">
-            <i class="bi bi-plus-lg me-1" aria-hidden="true"></i> + Buat Kelas Baru
+            <i class="bi bi-plus-lg me-1" aria-hidden="true"></i> Buat Kelas Baru
         </a>
     </div>
 
