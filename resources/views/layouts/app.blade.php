@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <link rel="icon" type="image/jpeg" href="{{ asset('images/favicon.png') }}">
     <title>@yield('title', 'Dashboard') — LMS Sinau UNBUD</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,10 +15,11 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="{{ asset('css/sinau-auth.css') }}" rel="stylesheet">
 </head>
+
 <body class="sinau-app-body">
     @php
-        $authUser = auth()->user();
-        $role = $authUser->role;
+    $authUser = auth()->user();
+    $role = $authUser->role;
     @endphp
 
     <div class="d-flex">
@@ -59,8 +62,7 @@
                         data-bs-toggle="offcanvas"
                         data-bs-target="#mobileSidebar"
                         aria-controls="mobileSidebar"
-                        aria-label="Buka menu navigasi"
-                    >
+                        aria-label="Buka menu navigasi">
                         <i class="bi bi-list fs-5" aria-hidden="true"></i>
                     </button>
                     <div>
@@ -86,26 +88,26 @@
 
             <main class="p-3 p-lg-4 flex-grow-1">
                 @hasSection('breadcrumbs')
-                    <nav aria-label="breadcrumb" class="mb-3">
-                        <ol class="breadcrumb small mb-0">
-                            <li class="breadcrumb-item"><a href="{{ route($authUser->dashboardRoute()) }}">Beranda</a></li>
-                            @yield('breadcrumbs')
-                        </ol>
-                    </nav>
+                <nav aria-label="breadcrumb" class="mb-3">
+                    <ol class="breadcrumb small mb-0">
+                        <li class="breadcrumb-item"><a href="{{ route($authUser->dashboardRoute()) }}">Beranda</a></li>
+                        @yield('breadcrumbs')
+                    </ol>
+                </nav>
                 @endif
 
                 @if ($errors->any())
-                    <div class="alert sinau-alert-danger alert-dismissible fade show mb-3" role="alert">
-                        <div class="d-flex align-items-start gap-2">
-                            <i class="bi bi-exclamation-triangle-fill mt-1 flex-shrink-0" aria-hidden="true"></i>
-                            <div class="small">
-                                @foreach ($errors->all() as $error)
-                                    <div>{{ $error }}</div>
-                                @endforeach
-                            </div>
+                <div class="alert sinau-alert-danger alert-dismissible fade show mb-3" role="alert">
+                    <div class="d-flex align-items-start gap-2">
+                        <i class="bi bi-exclamation-triangle-fill mt-1 flex-shrink-0" aria-hidden="true"></i>
+                        <div class="small">
+                            @foreach ($errors->all() as $error)
+                            <div>{{ $error }}</div>
+                            @endforeach
                         </div>
-                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
                     </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Tutup"></button>
+                </div>
                 @endif
 
                 @yield('content')
@@ -116,39 +118,39 @@
     <!-- Toast Notification Container (PRD 3.2 & SDD 6.1) -->
     <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1080;">
         @if (session('success'))
-            <div class="toast align-items-center text-white border-0 show" style="background-color: #10B981;" role="status" aria-live="polite" data-bs-autohide="true" data-bs-delay="4500">
-                <div class="d-flex">
-                    <div class="toast-body d-flex align-items-center gap-2">
-                        <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
-                        <span>{{ session('success') }}</span>
-                    </div>
-                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Tutup"></button>
+        <div class="toast align-items-center text-white border-0 show" style="background-color: #10B981;" role="status" aria-live="polite" data-bs-autohide="true" data-bs-delay="4500">
+            <div class="d-flex">
+                <div class="toast-body d-flex align-items-center gap-2">
+                    <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                    <span>{{ session('success') }}</span>
                 </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Tutup"></button>
             </div>
+        </div>
         @endif
 
         @if (session('error'))
-            <div class="toast align-items-center text-white border-0 show" style="background-color: #EF4444;" role="alert" aria-live="assertive" data-bs-autohide="true" data-bs-delay="5500">
-                <div class="d-flex">
-                    <div class="toast-body d-flex align-items-center gap-2">
-                        <i class="bi bi-x-circle-fill" aria-hidden="true"></i>
-                        <span>{{ session('error') }}</span>
-                    </div>
-                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Tutup"></button>
+        <div class="toast align-items-center text-white border-0 show" style="background-color: #EF4444;" role="alert" aria-live="assertive" data-bs-autohide="true" data-bs-delay="5500">
+            <div class="d-flex">
+                <div class="toast-body d-flex align-items-center gap-2">
+                    <i class="bi bi-x-circle-fill" aria-hidden="true"></i>
+                    <span>{{ session('error') }}</span>
                 </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Tutup"></button>
             </div>
+        </div>
         @endif
 
         @if (session('warning'))
-            <div class="toast align-items-center text-dark border-0 show" style="background-color: #F59E0B;" role="status" aria-live="polite" data-bs-autohide="true" data-bs-delay="5000">
-                <div class="d-flex">
-                    <div class="toast-body d-flex align-items-center gap-2 fw-medium">
-                        <i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i>
-                        <span>{{ session('warning') }}</span>
-                    </div>
-                    <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Tutup"></button>
+        <div class="toast align-items-center text-dark border-0 show" style="background-color: #F59E0B;" role="status" aria-live="polite" data-bs-autohide="true" data-bs-delay="5000">
+            <div class="d-flex">
+                <div class="toast-body d-flex align-items-center gap-2 fw-medium">
+                    <i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i>
+                    <span>{{ session('warning') }}</span>
                 </div>
+                <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Tutup"></button>
             </div>
+        </div>
         @endif
     </div>
 
@@ -173,13 +175,15 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+    <script src="{{ asset('js/sinau-auth.js') }}"></script>
     <script>
         document.querySelectorAll('.toast').forEach((el) => {
             new bootstrap.Toast(el).show();
         });
     </script>
     <footer class="sinau-footer text-center pb-4 px-3">
-        &copy; {{ date('Y') }} LMS Sinau &ndash; Universitas Budiman (UNBUD). 
+        &copy; {{ date('Y') }} LMS Sinau &ndash; Universitas Budiman (UNBUD).
     </footer>
 </body>
+
 </html>
