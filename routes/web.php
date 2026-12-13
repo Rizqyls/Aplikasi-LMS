@@ -7,13 +7,11 @@ use App\Http\Controllers\Dosen\AssignmentController as DosenAssignmentController
 use App\Http\Controllers\Dosen\ClassroomController as DosenClassroomController;
 use App\Http\Controllers\Dosen\MaterialController as DosenMaterialController;
 use App\Http\Controllers\Dosen\ReportController;
-use App\Http\Controllers\ForgotPasswordController;
 use App\Http\Controllers\ForumController;
 use App\Http\Controllers\Mahasiswa\AssignmentController as MahasiswaAssignmentController;
 use App\Http\Controllers\Mahasiswa\ClassroomController as MahasiswaClassroomController;
 use App\Http\Controllers\MaterialDownloadController;
 use App\Http\Controllers\ProfileController;
-use App\Http\Controllers\ResetPasswordController;
 use App\Http\Controllers\Tendik\ActivityLogController;
 use App\Http\Controllers\Tendik\UserController as TendikUserController;
 use Illuminate\Support\Facades\Auth;
@@ -30,17 +28,6 @@ Route::get('/', function () {
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->name('login.attempt');
-
-    Route::get('/forgot-password', [ForgotPasswordController::class, 'showLinkRequestForm'])
-        ->name('password.request');
-    Route::post('/forgot-password', [ForgotPasswordController::class, 'sendResetLinkEmail'])
-        ->middleware('throttle:5,1')
-        ->name('password.email');
-
-    Route::get('/reset-password/{token}', [ResetPasswordController::class, 'showResetForm'])
-        ->name('password.reset');
-    Route::post('/reset-password', [ResetPasswordController::class, 'reset'])
-        ->name('password.update');
 });
 
 Route::middleware('auth')->group(function () {
@@ -59,6 +46,7 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth', 'role:tendik'])->prefix('tendik')->name('tendik.')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'tendik'])->name('dashboard');
     Route::resource('/users', TendikUserController::class)->except(['show']);
+    Route::put('/users/{user}/reset-password', [TendikUserController::class, 'resetPassword'])->name('users.reset-password');
     Route::get('/logs', [ActivityLogController::class, 'index'])->name('logs.index');
 });
 

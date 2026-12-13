@@ -85,6 +85,40 @@ class LmsEndToEndTest extends TestCase
         $this->get(route('tendik.logs.index'))
             ->assertStatus(200)
             ->assertSee('Login ke sistem');
+
+        // Hanya Tendik yang bisa mereset password user
+        $this->put(route('tendik.users.reset-password', $newUser), [
+            'password' => 'ResetPass123',
+            'password_confirmation' => 'ResetPass123',
+        ])->assertRedirect(route('tendik.users.index'));
+
+        $this->assertTrue(\Illuminate\Support\Facades\Hash::check('ResetPass123', $newUser->fresh()->password));
+    }
+
+    public function test_non_tendik_cannot_reset_password_and_dashboard_has_sidebar_toggle_and_student_profile(): void
+    {
+        $this->seed(DatabaseSeeder::class);
+        $dosen = User::where('email', 'dosen@sinau.ac.id')->firstOrFail();
+        $mhs1 = User::where('email', 'mhs1@sinau.ac.id')->firstOrFail();
+
+        // Dosen & Mahasiswa dilarang mereset password user
+        $this->actingAs($dosen)
+            ->put(route('tendik.users.reset-password', $mhs1), [
+                'password' => 'HackPass123',
+                'password_confirmation' => 'HackPass123',
+            ])->assertStatus(403);
+
+        // Mahasiswa melihat profil lengkap (Nama, NIM, Email, Kelas) di header, toggle sidebar, & logout hanya di sidebar
+        $response = $this->actingAs($mhs1)->get(route('mahasiswa.dashboard'));
+        $response->assertStatus(200);
+        $response->assertSee($mhs1->name);
+        $response->assertSee($mhs1->identity_number);
+        $response->assertSee($mhs1->email);
+        $response->assertSee('IF-IPL-A');
+        $response->assertSee('sidebarToggleBtn');
+        $response->assertSee('sidebarLogoutBtn');
+        $response->assertDontSee('headerLogoutBtn');
+        $response->assertDontSee('UNJANI');
     }
 
     public function test_tc03_tc04_tc05_tc06_tc07_full_learning_flow(): void

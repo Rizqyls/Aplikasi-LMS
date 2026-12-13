@@ -155,4 +155,33 @@ class UserController extends Controller
 
         return redirect()->route('tendik.users.index')->with('success', 'Akun pengguna berhasil dihapus.');
     }
+
+    /**
+     * Reset kata sandi pengguna secara khusus oleh Tendik.
+     */
+    public function resetPassword(Request $request, User $user): RedirectResponse
+    {
+        $validated = $request->validate(
+            [
+                'password' => ['required', 'confirmed', Password::min(8)->letters()->numbers()],
+            ],
+            [
+                'password.required' => 'Kata sandi baru wajib diisi.',
+                'password.confirmed' => 'Konfirmasi kata sandi tidak cocok.',
+                'password.min' => 'Kata sandi baru minimal 8 karakter.',
+                'password.letters' => 'Kata sandi baru harus mengandung huruf.',
+                'password.numbers' => 'Kata sandi baru harus mengandung angka.',
+            ]
+        );
+
+        $user->update([
+            'password' => Hash::make($validated['password']),
+        ]);
+
+        ActivityLogger::record($request, $request->user()->id, "Mereset kata sandi pengguna: {$user->name}");
+
+        return redirect()
+            ->route('tendik.users.index')
+            ->with('success', "Kata sandi untuk {$user->name} berhasil direset.");
+    }
 }
