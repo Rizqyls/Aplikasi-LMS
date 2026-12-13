@@ -19,6 +19,14 @@ class LoginLogoutTest extends TestCase
         $response->assertSee('Masuk ke Portal Sinau');
         $response->assertSee('MASUK SISTEM');
         $response->assertSee('Kendala Akun? Hubungi Tendik');
+        $response->assertSee('UNIVERSITAS BUDIMAN');
+        $response->assertDontSee('Lupa Password?');
+        $response->assertDontSee('UNJANI');
+    }
+
+    public function test_public_forgot_password_route_is_disabled(): void
+    {
+        $this->get('/forgot-password')->assertStatus(404);
     }
 
     public function test_login_validation_fails_when_required_fields_are_empty(): void

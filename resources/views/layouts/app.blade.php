@@ -20,16 +20,21 @@
     @php
     $authUser = auth()->user();
     $role = $authUser->role;
+    $studentClasses = $role === 'mahasiswa'
+        ? $authUser->enrolledClassrooms()->get(['classrooms.class_code', 'classrooms.name'])
+        : collect();
     @endphp
 
-    <div class="d-flex">
-        <!-- Sidebar Desktop -->
-        <aside class="sinau-sidebar d-none d-lg-flex flex-column p-3 flex-shrink-0">
-            <div class="d-flex align-items-center gap-2 px-2 py-2 mb-3 border-bottom border-light border-opacity-25">
-                <i class="bi bi-mortarboard-fill fs-4" aria-hidden="true"></i>
-                <div>
-                    <div class="fw-bold lh-sm">LMS SINAU</div>
-                    <small class="text-white-50">UNBUD</small>
+    <div class="d-flex overflow-x-hidden">
+        <!-- Sidebar Desktop (dapat dibuka/tutup) -->
+        <aside id="desktopSidebar" class="sinau-sidebar d-none d-lg-flex flex-column p-3 flex-shrink-0">
+            <div class="d-flex align-items-center justify-content-between gap-2 px-2 py-2 mb-3 border-bottom border-light border-opacity-25">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-mortarboard-fill fs-4" aria-hidden="true"></i>
+                    <div>
+                        <div class="fw-bold lh-sm">LMS SINAU</div>
+                        <small class="text-white-50">UNBUD</small>
+                    </div>
                 </div>
             </div>
 
@@ -44,7 +49,7 @@
                 </div>
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
-                    <button type="submit" class="btn btn-outline-light w-100 d-flex align-items-center justify-content-center gap-2 btn-sm py-2">
+                    <button type="submit" id="sidebarLogoutBtn" class="btn btn-outline-light w-100 d-flex align-items-center justify-content-center gap-2 btn-sm py-2">
                         <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
                         <span>Keluar (Logout)</span>
                     </button>
@@ -53,8 +58,8 @@
         </aside>
 
         <!-- Main Content -->
-        <div class="flex-grow-1 d-flex flex-column min-vh-100">
-            <header class="sinau-app-header px-3 px-lg-4 py-3 d-flex justify-content-between align-items-center gap-2">
+        <div class="sinau-app-main flex-grow-1 d-flex flex-column min-vh-100">
+            <header class="sinau-app-header px-3 px-lg-4 py-3 d-flex justify-content-between align-items-center gap-2 flex-wrap">
                 <div class="d-flex align-items-center gap-2">
                     <button
                         class="btn btn-outline-secondary btn-sm d-lg-none"
@@ -65,24 +70,47 @@
                         aria-label="Buka menu navigasi">
                         <i class="bi bi-list fs-5" aria-hidden="true"></i>
                     </button>
+                    <button
+                        id="sidebarToggleBtn"
+                        class="btn btn-outline-secondary btn-sm d-none d-lg-inline-flex align-items-center justify-content-center"
+                        type="button"
+                        aria-expanded="true"
+                        aria-controls="desktopSidebar"
+                        title="Tutup sidebar navigasi"
+                        aria-label="Buka atau tutup sidebar navigasi">
+                        <i class="bi bi-layout-sidebar-inset fs-6" aria-hidden="true"></i>
+                    </button>
                     <div>
                         <span class="fw-semibold text-dark">@yield('page-title', 'Dashboard')</span>
                         <span class="badge text-bg-primary ms-2 text-uppercase">{{ $role }}</span>
                     </div>
                 </div>
 
-                <div class="d-flex align-items-center gap-3">
-                    <div class="text-end d-none d-sm-block">
-                        <div class="small fw-semibold text-dark">{{ $authUser->name }}</div>
-                        <div class="text-muted" style="font-size: 0.75rem;">{{ $authUser->identity_number }} &bull; {{ $authUser->email }}</div>
+                <div class="d-flex align-items-center gap-2 ms-auto">
+                    <div class="text-end">
+                        <div class="small fw-semibold text-dark">
+                            {{ $authUser->name }}
+                            <span class="badge text-bg-light border text-dark ms-1">
+                                {{ $role === 'mahasiswa' ? 'NIM' : ($role === 'dosen' ? 'NIDN' : 'NIP') }}: {{ $authUser->identity_number }}
+                            </span>
+                        </div>
+                        <div class="text-muted" style="font-size: 0.75rem;">
+                            {{ $authUser->email }}
+                            @if ($role === 'mahasiswa')
+                                &bull;
+                                @if ($studentClasses->isNotEmpty())
+                                    <span class="text-primary fw-medium">
+                                        Kelas: {{ $studentClasses->pluck('class_code')->implode(', ') }}
+                                    </span>
+                                @else
+                                    <span class="text-secondary">Belum ada kelas</span>
+                                @endif
+                            @endif
+                        </div>
                     </div>
-                    <form method="POST" action="{{ route('logout') }}" class="m-0">
-                        @csrf
-                        <button type="submit" class="btn btn-outline-danger btn-sm d-inline-flex align-items-center gap-1" id="headerLogoutBtn">
-                            <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
-                            <span>Logout</span>
-                        </button>
-                    </form>
+                    <div class="rounded-circle bg-primary bg-opacity-10 text-primary d-flex align-items-center justify-content-center flex-shrink-0" style="width: 38px; height: 38px;" aria-hidden="true">
+                        <i class="bi bi-person-fill fs-5"></i>
+                    </div>
                 </div>
             </header>
 
@@ -157,7 +185,7 @@
     <!-- Sidebar Mobile Offcanvas -->
     <div class="offcanvas offcanvas-start sinau-sidebar text-white" tabindex="-1" id="mobileSidebar" aria-labelledby="mobileSidebarLabel">
         <div class="offcanvas-header border-bottom border-light border-opacity-25">
-            <h2 class="offcanvas-title fs-5 fw-bold" id="mobileSidebarLabel">LMS SINAU &ndash; UNJANI</h2>
+            <h2 class="offcanvas-title fs-5 fw-bold" id="mobileSidebarLabel">LMS SINAU &ndash; UNBUD</h2>
             <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Tutup"></button>
         </div>
         <div class="offcanvas-body d-flex flex-column">
