@@ -295,23 +295,21 @@
     @php
     $authUser = auth()->user();
     $role = $authUser->role;
+    $studentClasses = $role === 'mahasiswa'
+        ? $authUser->enrolledClassrooms()->get(['classrooms.class_code', 'classrooms.name'])
+        : collect();
     @endphp
 
-    <div class="d-flex">
-        <!-- Sidebar: satu markup untuk desktop (statis) & mobile (offcanvas < lg) -->
-        <aside class="sinau-sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="appSidebar" aria-labelledby="appSidebarLabel">
-            <div class="sinau-sidebar-inner">
-                <div class="sinau-sidebar-brand">
-                    <a href="{{ route($authUser->dashboardRoute()) }}" class="sinau-brand-link" title="LMS Sinau &ndash; Universitas Budiman (UNBUD)">
-                        <span class="sinau-brand-logo">
-                            <img src="{{ asset('images/favicon.png') }}" alt="Logo Universitas Budiman" width="40" height="40">
-                        </span>
-                        <span class="sinau-brand-text">
-                            <span class="sinau-brand-title" id="appSidebarLabel">LMS SINAU</span>
-                            <span class="sinau-brand-subtitle">UNBUD</span>
-                        </span>
-                    </a>
-                    <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#appSidebar" aria-label="Tutup menu navigasi"></button>
+    <div class="d-flex overflow-x-hidden">
+        <!-- Sidebar Desktop (dapat dibuka/tutup) -->
+        <aside id="desktopSidebar" class="sinau-sidebar d-none d-lg-flex flex-column p-3 flex-shrink-0">
+            <div class="d-flex align-items-center justify-content-between gap-2 px-2 py-2 mb-3 border-bottom border-light border-opacity-25">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-mortarboard-fill fs-4" aria-hidden="true"></i>
+                    <div>
+                        <div class="fw-bold lh-sm">LMS SINAU</div>
+                        <small class="text-white-50">UNBUD</small>
+                    </div>
                 </div>
 
                 <nav aria-label="Navigasi Utama" class="sinau-sidebar-nav">
@@ -334,12 +332,19 @@
                         </button>
                     </form>
                 </div>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit" id="sidebarLogoutBtn" class="btn btn-outline-light w-100 d-flex align-items-center justify-content-center gap-2 btn-sm py-2">
+                        <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+                        <span>Keluar (Logout)</span>
+                    </button>
+                </form>
             </div>
         </aside>
 
         <!-- Main Content -->
         <div class="sinau-app-main flex-grow-1 d-flex flex-column min-vh-100">
-            <header class="sinau-app-header sticky-top px-3 px-lg-4 py-3 d-flex justify-content-between align-items-center gap-2">
+            <header class="sinau-app-header px-3 px-lg-4 py-3 d-flex justify-content-between align-items-center gap-2 flex-wrap">
                 <div class="d-flex align-items-center gap-2">
                     <button
                         class="btn sinau-menu-toggle d-lg-none flex-shrink-0"
@@ -350,15 +355,47 @@
                         aria-label="Buka menu navigasi">
                         <i class="bi bi-list fs-4" aria-hidden="true"></i>
                     </button>
-                    <div class="d-flex align-items-center flex-wrap gap-2">
+                    <button
+                        id="sidebarToggleBtn"
+                        class="btn btn-outline-secondary btn-sm d-none d-lg-inline-flex align-items-center justify-content-center"
+                        type="button"
+                        aria-expanded="true"
+                        aria-controls="desktopSidebar"
+                        title="Tutup sidebar navigasi"
+                        aria-label="Buka atau tutup sidebar navigasi">
+                        <i class="bi bi-layout-sidebar-inset fs-6" aria-hidden="true"></i>
+                    </button>
+                    <div>
                         <span class="fw-semibold text-dark">@yield('page-title', 'Dashboard')</span>
                         <span class="badge text-bg-primary text-uppercase">{{ $role }}</span>
                     </div>
                 </div>
 
-                <div class="text-end d-none d-sm-block">
-                    <div class="small fw-semibold text-dark">{{ $authUser->name }}</div>
-                    <div class="text-muted" style="font-size: 0.75rem;">{{ $authUser->identity_number }} &bull; {{ $authUser->email }}</div>
+                <div class="d-flex align-items-center gap-2 ms-auto">
+                    <div class="text-end">
+                        <div class="small fw-semibold text-dark">
+                            {{ $authUser->name }}
+                            <span class="badge text-bg-light border text-dark ms-1">
+                                {{ $role === 'mahasiswa' ? 'NIM' : ($role === 'dosen' ? 'NIDN' : 'NIP') }}: {{ $authUser->identity_number }}
+                            </span>
+                        </div>
+                        <div class="text-muted" style="font-size: 0.75rem;">
+                            {{ $authUser->email }}
+                            @if ($role === 'mahasiswa')
+                                &bull;
+                                @if ($studentClasses->isNotEmpty())
+                                    <span class="text-primary fw-medium">
+                                        Kelas: {{ $studentClasses->pluck('class_code')->implode(', ') }}
+                                    </span>
+                                @else
+                                    <span class="text-secondary">Belum ada kelas</span>
+                                @endif
+                            @endif
+                        </div>
+                    </div>
+                    <div class="rounded-circle bg-primary bg-opacity-10 text-primary d-flex align-items-center justify-content-center flex-shrink-0" style="width: 38px; height: 38px;" aria-hidden="true">
+                        <i class="bi bi-person-fill fs-5"></i>
+                    </div>
                 </div>
             </header>
 
@@ -432,6 +469,26 @@
             </div>
         </div>
         @endif
+    </div>
+
+    <!-- Sidebar Mobile Offcanvas -->
+    <div class="offcanvas offcanvas-start sinau-sidebar text-white" tabindex="-1" id="mobileSidebar" aria-labelledby="mobileSidebarLabel">
+        <div class="offcanvas-header border-bottom border-light border-opacity-25">
+            <h2 class="offcanvas-title fs-5 fw-bold" id="mobileSidebarLabel">LMS SINAU &ndash; UNBUD</h2>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Tutup"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column">
+            <div class="flex-grow-1">
+                @include('layouts.partials.sidebar-links', ['role' => $role])
+            </div>
+            <form method="POST" action="{{ route('logout') }}" class="mt-3">
+                @csrf
+                <button type="submit" class="btn btn-outline-light w-100 d-flex align-items-center justify-content-center gap-2">
+                    <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+                    <span>Keluar (Logout)</span>
+                </button>
+            </form>
+        </div>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>

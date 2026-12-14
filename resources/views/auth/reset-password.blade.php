@@ -31,17 +31,17 @@
                 <div class="text-center mb-4">
                     @php
                         $officialLogoPath = collect([
-                            'images/logo-unjani.png',
-                            'images/logo-unjani.svg',
-                            'images/unjani.png',
-                            'img/logo-unjani.png',
+                            'images/logo-UNBUD.png',
+                            'images/logo-UNBUD.svg',
+                            'images/UNBUD.png',
+                            'img/logo-UNBUD.png',
                         ])->first(fn (string $path) => file_exists(public_path($path)));
                     @endphp
 
                     @if ($officialLogoPath)
                         <img
                             src="{{ asset($officialLogoPath) }}"
-                            alt="Logo Universitas Jenderal Achmad Yani"
+                            alt="Logo Universitas Budiman"
                             class="sinau-logo-img mb-3"
                         >
                     @else
