@@ -62,7 +62,7 @@ class ReportController extends Controller
             );
         }
 
-        $binary = SimplePdfExporter::generate('REKAPITULASI NILAI LMS SINAU UNJANI', $lines);
+        $binary = SimplePdfExporter::generate('REKAPITULASI NILAI SINAU UNBUD', $lines);
         $filename = 'rekap-nilai-'.Str::slug($classroom->class_code).'.pdf';
 
         return response($binary, 200, [

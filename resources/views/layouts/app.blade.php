@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Dashboard') — LMS Sinau UNBUD</title>
+    <title>@yield('title', 'Dashboard') — Sinau UNBUD</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +25,7 @@
             <div class="d-flex align-items-center gap-2 px-2 py-2 mb-3 border-bottom border-light border-opacity-25">
                 <i class="bi bi-mortarboard-fill fs-4" aria-hidden="true"></i>
                 <div>
-                    <div class="fw-bold lh-sm">LMS SINAU</div>
+                    <div class="fw-bold lh-sm">Sinau</div>
                     <small class="text-white-50">UNBUD</small>
                 </div>
             </div>
@@ -155,7 +155,7 @@
     <!-- Sidebar Mobile Offcanvas -->
     <div class="offcanvas offcanvas-start sinau-sidebar text-white" tabindex="-1" id="mobileSidebar" aria-labelledby="mobileSidebarLabel">
         <div class="offcanvas-header border-bottom border-light border-opacity-25">
-            <h2 class="offcanvas-title fs-5 fw-bold" id="mobileSidebarLabel">LMS SINAU &ndash; UNJANI</h2>
+            <h2 class="offcanvas-title fs-5 fw-bold" id="mobileSidebarLabel">SINAU &ndash; UNBUD</h2>
             <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Tutup"></button>
         </div>
         <div class="offcanvas-body d-flex flex-column">
@@ -179,7 +179,7 @@
         });
     </script>
     <footer class="sinau-footer text-center pb-4 px-3">
-        &copy; {{ date('Y') }} LMS Sinau &ndash; Universitas Budiman (UNBUD). 
+        &copy; {{ date('Y') }} Sinau &ndash; Universitas Budiman (UNBUD). 
     </footer>
 </body>
 </html>

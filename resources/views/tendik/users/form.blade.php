@@ -53,6 +53,16 @@
                                     Kata Sandi {{ $isEdit ? '(Opsional jika tidak diubah)' : '' }}
                                 </label>
                                 <input type="password" id="password" name="password" class="form-control" {{ $isEdit ? '' : 'required' }} placeholder="Min. 8 karakter (huruf & angka)">
+                                <button
+                                type="button"
+                                id="togglePasswordBtn"
+                                class="btn sinau-toggle-password"
+                                aria-label="Tampilkan kata sandi"
+                                aria-pressed="false"
+                                title="Tampilkan / sembunyikan kata sandi"
+                            >
+                                <i id="togglePasswordIcon" class="bi bi-eye" aria-hidden="true"></i>
+                            </button>
                             </div>
                             <div class="col-md-6 d-flex align-items-end">
                                 <div class="form-check form-switch mb-2">

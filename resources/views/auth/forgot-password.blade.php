@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Lupa Kata Sandi — LMS UNBUD</title>
+    <title>Lupa Kata Sandi — Sinau UNBUD</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +18,7 @@
         <div class="container text-center">
             <span class="sinau-topbar-title">
                 <i class="bi bi-mortarboard-fill me-2" aria-hidden="true"></i>
-                LMS &ndash; UNBUD
+                Sinau &ndash; UNBUD
             </span>
         </div>
     </header>
@@ -53,7 +53,7 @@
 
                     <h1 class="sinau-login-title mb-2">Lupa Kata Sandi?</h1>
                     <p class="sinau-login-subtitle mb-0">
-                        Masukkan alamat email yang terdaftar pada akun LMS Sinau Anda. Kami akan mengirimkan tautan untuk mengatur ulang kata sandi Anda.
+                        Masukkan alamat email yang terdaftar pada akun Sinau Anda. Kami akan mengirimkan tautan untuk mengatur ulang kata sandi Anda.
                     </p>
                 </div>
 
@@ -140,7 +140,7 @@
     </main>
 
     <footer class="sinau-footer text-center pb-4 px-3">
-        &copy; {{ date('Y') }} LMS &ndash; Universitas Budiman (UNBUD)
+        &copy; {{ date('Y') }} Sinau &ndash; Universitas Budiman (UNBUD)
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
