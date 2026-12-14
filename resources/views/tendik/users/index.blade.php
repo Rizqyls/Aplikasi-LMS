@@ -75,16 +75,6 @@
                             </td>
                             <td class="text-end text-nowrap">
                                 <a href="{{ route('tendik.users.edit', $item) }}" class="btn btn-sm btn-outline-primary">Ubah</a>
-                                <button
-                                    type="button"
-                                    class="btn btn-sm btn-outline-warning"
-                                    data-bs-toggle="modal"
-                                    data-bs-target="#resetPasswordModal"
-                                    data-user-name="{{ $item->name }}"
-                                    data-reset-url="{{ route('tendik.users.reset-password', $item) }}"
-                                >
-                                    Reset Password
-                                </button>
                                 @if ($item->id !== auth()->id())
                                     <form method="POST" action="{{ route('tendik.users.destroy', $item) }}" class="d-inline" onsubmit="return confirm('Hapus pengguna {{ $item->name }}?')">
                                         @csrf
@@ -108,44 +98,4 @@
             </div>
         @endif
     </div>
-
-    <!-- Modal Reset Password Khusus Tendik -->
-    <div class="modal fade" id="resetPasswordModal" tabindex="-1" aria-labelledby="resetPasswordModalLabel" aria-hidden="true">
-        <div class="modal-dialog">
-            <form method="POST" id="resetPasswordForm" action="" class="modal-content">
-                @csrf
-                @method('PUT')
-                <div class="modal-header">
-                    <h2 class="modal-title fs-6 fw-bold" id="resetPasswordModalLabel">Reset Kata Sandi Pengguna</h2>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
-                </div>
-                <div class="modal-body">
-                    <p class="small text-muted mb-3">
-                        Anda akan mengatur ulang kata sandi untuk akun: <strong id="resetTargetName"></strong>.
-                    </p>
-                    <div class="mb-3">
-                        <label for="reset_password" class="form-label small fw-semibold">Kata Sandi Baru</label>
-                        <input type="password" id="reset_password" name="password" class="form-control form-control-sm" minlength="8" placeholder="Minimal 8 karakter (huruf & angka)" required>
-                    </div>
-                    <div class="mb-2">
-                        <label for="reset_password_confirmation" class="form-label small fw-semibold">Konfirmasi Kata Sandi Baru</label>
-                        <input type="password" id="reset_password_confirmation" name="password_confirmation" class="form-control form-control-sm" minlength="8" placeholder="Ulangi kata sandi baru" required>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">Batal</button>
-                    <button type="submit" class="btn btn-sinau-primary btn-sm">Simpan Kata Sandi Baru</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <script>
-        document.getElementById('resetPasswordModal')?.addEventListener('show.bs.modal', function (event) {
-            const button = event.relatedTarget;
-            if (!button) return;
-            document.getElementById('resetTargetName').textContent = button.getAttribute('data-user-name') || '';
-            document.getElementById('resetPasswordForm').setAttribute('action', button.getAttribute('data-reset-url') || '');
-        });
-    </script>
 @endsection

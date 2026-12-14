@@ -34,17 +34,17 @@
                 <div class="text-center mb-4">
                     @php
                     $officialLogoPath = collect([
-                    'images/logo-unbud.png',
-                    'images/logo-unbud.svg',
-                    'images/unbud.png',
-                    'img/logo-unbud.png',
+                    'images/logo-unjani.png',
+                    'images/logo-unjani.svg',
+                    'images/unjani.png',
+                    'img/logo-unjani.png',
                     ])->first(fn (string $path) => file_exists(public_path($path)));
                     @endphp
 
                     @if ($officialLogoPath)
                     <img
                         src="{{ asset($officialLogoPath) }}"
-                        alt="Logo Universitas Budiman"
+                        alt="Logo Universitas Jenderal Achmad Yani"
                         class="sinau-logo-img mb-3">
                     @else
                     <div class="sinau-brand-badge mb-3">
@@ -152,6 +152,9 @@
                                 Ingat sesi saya
                             </label>
                         </div>
+                        <a href="{{ route('password.request') }}" class="small fw-semibold text-decoration-none" style="color: var(--sinau-primary-accent);">
+                            Lupa Password?
+                        </a>
                     </div>
 
                     <div class="d-grid">

@@ -95,37 +95,4 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
-
-    // Interaktif buka/tutup Sidebar Desktop pada Dashboard
-    const desktopSidebar = document.getElementById('desktopSidebar');
-    const sidebarToggleBtn = document.getElementById('sidebarToggleBtn');
-    const sidebarStorageKey = 'sinau_sidebar_collapsed';
-
-    if (desktopSidebar && sidebarToggleBtn) {
-        const applySidebarState = (collapsed) => {
-            desktopSidebar.classList.toggle('is-collapsed', collapsed);
-            sidebarToggleBtn.setAttribute('aria-expanded', String(!collapsed));
-            sidebarToggleBtn.setAttribute(
-                'title',
-                collapsed ? 'Buka sidebar navigasi' : 'Tutup sidebar navigasi'
-            );
-        };
-
-        try {
-            const savedState = localStorage.getItem(sidebarStorageKey) === 'true';
-            applySidebarState(savedState);
-        } catch (e) {
-            // Abaikan jika localStorage tidak tersedia
-        }
-
-        sidebarToggleBtn.addEventListener('click', () => {
-            const nextCollapsed = !desktopSidebar.classList.contains('is-collapsed');
-            applySidebarState(nextCollapsed);
-            try {
-                localStorage.setItem(sidebarStorageKey, String(nextCollapsed));
-            } catch (e) {
-                // Abaikan jika localStorage tidak tersedia
-            }
-        });
-    }
 });
