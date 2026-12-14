@@ -1,62 +1,111 @@
-<ul class="nav flex-column gap-1">
-    <li class="nav-item">
-        <a href="{{ route(auth()->user()->dashboardRoute()) }}" class="nav-link {{ request()->routeIs('*.dashboard') ? 'active' : '' }}">
-            <i class="bi bi-house-door" aria-hidden="true"></i>
-            <span>Beranda</span>
-        </a>
-    </li>
+@php
+    $dashboardRoute = auth()->user()->dashboardRoute();
 
-    @if ($role === 'tendik')
-        <li class="nav-item">
-            <a href="{{ route('tendik.users.index') }}" class="nav-link {{ request()->routeIs('tendik.users.*') ? 'active' : '' }}">
-                <i class="bi bi-people" aria-hidden="true"></i>
-                <span>Manajemen Pengguna</span>
-            </a>
-        </li>
-        <li class="nav-item">
-            <a href="{{ route('tendik.logs.index') }}" class="nav-link {{ request()->routeIs('tendik.logs.*') ? 'active' : '' }}">
-                <i class="bi bi-journal-text" aria-hidden="true"></i>
-                <span>Log Aktivitas</span>
-            </a>
-        </li>
-    @elseif ($role === 'dosen')
-        <li class="nav-item">
-            <a href="{{ route('dosen.classrooms.index') }}" class="nav-link {{ request()->routeIs('dosen.classrooms.*') ? 'active' : '' }}">
-                <i class="bi bi-easel2" aria-hidden="true"></i>
-                <span>Kelas Saya</span>
-            </a>
-        </li>
-        <li class="nav-item">
-            <a href="{{ route('dosen.assignments.index') }}" class="nav-link {{ request()->routeIs('dosen.assignments.*') ? 'active' : '' }}">
-                <i class="bi bi-clipboard-check" aria-hidden="true"></i>
-                <span>Tugas &amp; Penilaian</span>
-            </a>
-        </li>
-    @else
-        <li class="nav-item">
-            <a href="{{ route('mahasiswa.classrooms.index') }}" class="nav-link {{ request()->routeIs('mahasiswa.classrooms.*') ? 'active' : '' }}">
-                <i class="bi bi-easel2" aria-hidden="true"></i>
-                <span>Kelas Saya</span>
-            </a>
-        </li>
-        <li class="nav-item">
-            <a href="{{ route('mahasiswa.assignments.index') }}" class="nav-link {{ request()->routeIs('mahasiswa.assignments.*') ? 'active' : '' }}">
-                <i class="bi bi-journal-check" aria-hidden="true"></i>
-                <span>Tugas</span>
-            </a>
-        </li>
-        <li class="nav-item">
-            <a href="{{ route('mahasiswa.grades.index') }}" class="nav-link {{ request()->routeIs('mahasiswa.grades.*') ? 'active' : '' }}">
-                <i class="bi bi-award" aria-hidden="true"></i>
-                <span>Nilai</span>
-            </a>
-        </li>
-    @endif
+    /*
+     * Menu per role. Kunci "active" berisi pola nama rute yang membuat menu
+     * tersebut menyala, termasuk sub-halaman/aksi turunannya. Kunci opsional
+     * "activeIcon" dipakai sebagai ikon versi terisi saat menu aktif.
+     */
+    $roleMenus = match ($role) {
+        'tendik' => [
+            [
+                'route' => 'tendik.users.index',
+                'active' => ['tendik.users.*'],
+                'icon' => 'bi-people',
+                'activeIcon' => 'bi-people-fill',
+                'label' => 'Manajemen Pengguna',
+            ],
+            [
+                'route' => 'tendik.logs.index',
+                'active' => ['tendik.logs.*'],
+                'icon' => 'bi-journal-text',
+                'label' => 'Log Aktivitas',
+            ],
+        ],
+        'dosen' => [
+            [
+                'route' => 'dosen.classrooms.index',
+                'active' => ['dosen.classrooms.*', 'dosen.materials.*', 'dosen.announcements.*', 'dosen.reports.*'],
+                'icon' => 'bi-easel2',
+                'activeIcon' => 'bi-easel2-fill',
+                'label' => 'Kelas Saya',
+            ],
+            [
+                'route' => 'dosen.assignments.index',
+                'active' => ['dosen.assignments.*', 'dosen.submissions.*'],
+                'icon' => 'bi-clipboard-check',
+                'activeIcon' => 'bi-clipboard-check-fill',
+                'label' => 'Tugas & Penilaian',
+            ],
+        ],
+        default => [
+            [
+                'route' => 'mahasiswa.classrooms.index',
+                'active' => ['mahasiswa.classrooms.*'],
+                'icon' => 'bi-easel2',
+                'activeIcon' => 'bi-easel2-fill',
+                'label' => 'Kelas Saya',
+            ],
+            [
+                'route' => 'mahasiswa.assignments.index',
+                'active' => ['mahasiswa.assignments.*'],
+                'icon' => 'bi-journal-check',
+                'label' => 'Tugas',
+            ],
+            [
+                'route' => 'mahasiswa.grades.index',
+                'active' => ['mahasiswa.grades.*'],
+                'icon' => 'bi-award',
+                'activeIcon' => 'bi-award-fill',
+                'label' => 'Nilai',
+            ],
+        ],
+    };
 
-    <li class="nav-item">
-        <a href="{{ route('profile.edit') }}" class="nav-link {{ request()->routeIs('profile.*') ? 'active' : '' }}">
-            <i class="bi bi-person-circle" aria-hidden="true"></i>
-            <span>Profil Saya</span>
-        </a>
-    </li>
-</ul>
+    $menuSections = [
+        [
+            'title' => 'Menu Utama',
+            'items' => array_merge([
+                [
+                    'route' => $dashboardRoute,
+                    'active' => [$dashboardRoute],
+                    'icon' => 'bi-house-door',
+                    'activeIcon' => 'bi-house-door-fill',
+                    'label' => 'Beranda',
+                ],
+            ], $roleMenus),
+        ],
+        [
+            'title' => 'Akun',
+            'items' => [
+                [
+                    'route' => 'profile.edit',
+                    'active' => ['profile.*'],
+                    'icon' => 'bi-person-circle',
+                    'label' => 'Profil Saya',
+                ],
+            ],
+        ],
+    ];
+@endphp
+
+@foreach ($menuSections as $section)
+    <div @class(['sinau-nav-section', 'mb-0' => $loop->last])>
+        <p class="sinau-nav-heading">{{ $section['title'] }}</p>
+        <ul class="nav flex-column gap-1">
+            @foreach ($section['items'] as $item)
+                @php
+                    $isActive = request()->routeIs(...$item['active']);
+                @endphp
+                <li class="nav-item">
+                    <a href="{{ route($item['route']) }}"
+                        @class(['nav-link', 'active' => $isActive])
+                        @if ($isActive) aria-current="page" @endif>
+                        <i class="bi {{ $isActive ? ($item['activeIcon'] ?? $item['icon']) : $item['icon'] }}" aria-hidden="true"></i>
+                        <span>{{ $item['label'] }}</span>
+                    </a>
+                </li>
+            @endforeach
+        </ul>
+    </div>
+@endforeach
