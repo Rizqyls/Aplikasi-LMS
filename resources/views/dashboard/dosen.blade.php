@@ -65,7 +65,7 @@
                             </div>
                         @empty
                             <div class="col-12 text-center text-muted py-3 small">
-                                Anda belum membuat kelas. Klik "+ Buat Kelas Baru" untuk memulai.
+                                Anda belum membuat kelas. Klik "Buat Kelas Baru" untuk memulai.
                             </div>
                         @endforelse
                     </div>

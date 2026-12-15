@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <link rel="icon" type="image/jpeg" href="{{ asset('images/favicon.png') }}">
-    <title>@yield('title', 'Dashboard') — LMS Sinau UNBUD</title>
+    <title>@yield('title', 'Dashboard') — LMS UNBUD</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,7 +15,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="{{ asset('css/sinau-auth.css') }}" rel="stylesheet">
     <style>
-        /* ===== Sidebar LMS Sinau UNBUD (desktop: statis/sticky, mobile: offcanvas) ===== */
+        /* ===== Sidebar LMS UNBUD (desktop: statis/sticky, mobile: offcanvas) ===== */
         .sinau-sidebar {
             --sinau-sidebar-width: 264px;
             --sinau-sidebar-accent: #93c5fd;
@@ -391,7 +391,7 @@
                             <img src="{{ asset('images/favicon.png') }}" alt="Logo Universitas Budiman" width="40" height="40">
                         </span>
                         <span class="sinau-brand-text">
-                            <span class="sinau-brand-title" id="appSidebarLabel">LMS SINAU</span>
+                            <span class="sinau-brand-title" id="appSidebarLabel">LMS</span>
                             <span class="sinau-brand-subtitle">UNBUD</span>
                         </span>
                     </a>
@@ -508,7 +508,7 @@
             </main>
 
             <footer class="sinau-footer text-center pb-4 px-3">
-                &copy; {{ date('Y') }} LMS Sinau &ndash; Universitas Budiman (UNBUD).
+                &copy; {{ date('Y') }} LMS &ndash; Universitas Budiman (UNBUD).
             </footer>
         </div>
     </div>
