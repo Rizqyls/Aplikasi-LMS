@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Buat Kata Sandi Baru — LMS UNBUD</title>
+    <title>Buat Kata Sandi Baru — Sinau UNBUD</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +18,7 @@
         <div class="container text-center">
             <span class="sinau-topbar-title">
                 <i class="bi bi-mortarboard-fill me-2" aria-hidden="true"></i>
-                LMS &ndash; UNBUD
+                Sinau &ndash; UNBUD
             </span>
         </div>
     </header>
@@ -31,17 +31,17 @@
                 <div class="text-center mb-4">
                     @php
                         $officialLogoPath = collect([
-                            'images/logo-UNBUD.png',
-                            'images/logo-UNBUD.svg',
-                            'images/UNBUD.png',
-                            'img/logo-UNBUD.png',
+                            'images/logo-unjani.png',
+                            'images/logo-unjani.svg',
+                            'images/unjani.png',
+                            'img/logo-unjani.png',
                         ])->first(fn (string $path) => file_exists(public_path($path)));
                     @endphp
 
                     @if ($officialLogoPath)
                         <img
                             src="{{ asset($officialLogoPath) }}"
-                            alt="Logo Universitas Budiman"
+                            alt="Logo Universitas Jenderal Achmad Yani"
                             class="sinau-logo-img mb-3"
                         >
                     @else
@@ -203,7 +203,7 @@
     </main>
 
     <footer class="sinau-footer text-center pb-4 px-3">
-        &copy; {{ date('Y') }} LMS &ndash; Universitas Budiman (UNBUD)
+        &copy; {{ date('Y') }} Sinau &ndash; Universitas Budiman (UNBUD)
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>

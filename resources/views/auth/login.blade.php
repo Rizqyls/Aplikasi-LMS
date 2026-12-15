@@ -1,12 +1,10 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <link rel="icon" type="image/jpeg" href="{{ asset('images/favicon.png') }}">
-    <title>Masuk ke Portal Sinau — LMS UNBUD</title>
+    <title>Masuk ke Portal Sinau — UNBUD</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,13 +13,12 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link href="{{ asset('css/sinau-auth.css') }}" rel="stylesheet">
 </head>
-
 <body class="sinau-auth-body">
     <header class="sinau-topbar py-3 px-3">
         <div class="container text-center">
             <span class="sinau-topbar-title">
                 <i class="bi bi-mortarboard-fill me-2" aria-hidden="true"></i>
-                LMS &ndash; UNBUD
+                Sinau &ndash; UNBUD
             </span>
         </div>
     </header>
@@ -33,24 +30,25 @@
             <div class="p-4 p-sm-5">
                 <div class="text-center mb-4">
                     @php
-                    $officialLogoPath = collect([
-                    'images/logo-unbud.png',
-                    'images/logo-unbud.svg',
-                    'images/unbud.png',
-                    'img/logo-unbud.png',
-                    ])->first(fn (string $path) => file_exists(public_path($path)));
+                        $officialLogoPath = collect([
+                            'images/logo-unjani.png',
+                            'images/logo-unjani.svg',
+                            'images/unjani.png',
+                            'img/logo-unjani.png',
+                        ])->first(fn (string $path) => file_exists(public_path($path)));
                     @endphp
 
                     @if ($officialLogoPath)
-                    <img
-                        src="{{ asset($officialLogoPath) }}"
-                        alt="Logo Universitas Budiman"
-                        class="sinau-logo-img mb-3">
+                        <img
+                            src="{{ asset($officialLogoPath) }}"
+                            alt="Logo Universitas Jenderal Achmad Yani"
+                            class="sinau-logo-img mb-3"
+                        >
                     @else
-                    <div class="sinau-brand-badge mb-3">
-                        <i class="bi bi-building-fill" aria-hidden="true"></i>
-                        <span>UNIVERSITAS BUDIMAN</span>
-                    </div>
+                        <div class="sinau-brand-badge mb-3">
+                            <i class="bi bi-building-fill" aria-hidden="true"></i>
+                            <span>UNIVERSITAS BUDIMAN</span>
+                        </div>
                     @endif
 
                     <h1 class="sinau-login-title mb-1">Masuk ke Portal Sinau</h1>
@@ -60,28 +58,29 @@
                 </div>
 
                 @if (session('status'))
-                <div class="alert sinau-alert-success d-flex align-items-start gap-2 py-2 px-3 mb-3" role="status">
-                    <i class="bi bi-check-circle-fill mt-1 flex-shrink-0" aria-hidden="true"></i>
-                    <div class="small fw-medium">{{ session('status') }}</div>
-                </div>
+                    <div class="alert sinau-alert-success d-flex align-items-start gap-2 py-2 px-3 mb-3" role="status">
+                        <i class="bi bi-check-circle-fill mt-1 flex-shrink-0" aria-hidden="true"></i>
+                        <div class="small fw-medium">{{ session('status') }}</div>
+                    </div>
                 @endif
 
                 @if ($errors->any())
-                <div class="alert sinau-alert-danger d-flex align-items-start gap-2 py-2 px-3 mb-3" role="alert">
-                    <i class="bi bi-exclamation-triangle-fill mt-1 flex-shrink-0" aria-hidden="true"></i>
-                    <div class="small fw-medium">
-                        @foreach ($errors->all() as $error)
-                        <div>{{ $error }}</div>
-                        @endforeach
+                    <div class="alert sinau-alert-danger d-flex align-items-start gap-2 py-2 px-3 mb-3" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill mt-1 flex-shrink-0" aria-hidden="true"></i>
+                        <div class="small fw-medium">
+                            @foreach ($errors->all() as $error)
+                                <div>{{ $error }}</div>
+                            @endforeach
+                        </div>
                     </div>
-                </div>
                 @endif
 
                 <form
                     id="sinauLoginForm"
                     method="POST"
                     action="{{ route('login.attempt') }}"
-                    novalidate>
+                    novalidate
+                >
                     @csrf
 
                     <div class="mb-3">
@@ -101,7 +100,8 @@
                                 placeholder="mahasiswa@sinau.ac.id atau 2450081136"
                                 autocomplete="username"
                                 required
-                                autofocus>
+                                autofocus
+                            >
                             <div class="invalid-feedback">
                                 Email atau Nomor Identitas wajib diisi.
                             </div>
@@ -123,14 +123,16 @@
                                 class="form-control @error('password') is-invalid @enderror"
                                 placeholder="Masukkan kata sandi Anda"
                                 autocomplete="current-password"
-                                required>
+                                required
+                            >
                             <button
                                 type="button"
                                 id="togglePasswordBtn"
                                 class="btn sinau-toggle-password"
                                 aria-label="Tampilkan kata sandi"
                                 aria-pressed="false"
-                                title="Tampilkan / sembunyikan kata sandi">
+                                title="Tampilkan / sembunyikan kata sandi"
+                            >
                                 <i id="togglePasswordIcon" class="bi bi-eye" aria-hidden="true"></i>
                             </button>
                             <div class="invalid-feedback">
@@ -147,23 +149,29 @@
                                 value="1"
                                 id="remember"
                                 name="remember"
-                                @checked(old('remember'))>
+                                @checked(old('remember'))
+                            >
                             <label class="form-check-label small text-secondary" for="remember">
                                 Ingat sesi saya
                             </label>
                         </div>
+                        <a href="{{ route('password.request') }}" class="small fw-semibold text-decoration-none" style="color: var(--sinau-primary-accent);">
+                            Lupa Password?
+                        </a>
                     </div>
 
                     <div class="d-grid">
                         <button
                             type="submit"
                             id="loginSubmitBtn"
-                            class="btn btn-sinau-primary d-inline-flex align-items-center justify-content-center gap-2">
+                            class="btn btn-sinau-primary d-inline-flex align-items-center justify-content-center gap-2"
+                        >
                             <span
                                 id="loginSubmitSpinner"
                                 class="spinner-border spinner-border-sm d-none"
                                 role="status"
-                                aria-hidden="true"></span>
+                                aria-hidden="true"
+                            ></span>
                             <span id="loginSubmitText">MASUK SISTEM</span>
                         </button>
                     </div>
@@ -178,11 +186,10 @@
     </main>
 
     <footer class="sinau-footer text-center pb-4 px-3">
-        &copy; {{ date('Y') }} LMS Sinau &ndash; Universitas Budiman (UNBUD)
+        &copy; {{ date('Y') }} Sinau &ndash; Universitas Budiman (UNBUD)
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
     <script src="{{ asset('js/sinau-auth.js') }}"></script>
 </body>
-
 </html>
