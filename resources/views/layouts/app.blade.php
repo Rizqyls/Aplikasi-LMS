@@ -264,12 +264,50 @@
             border-color: var(--sinau-primary);
         }
 
-        /* Desktop (>= lg): sidebar tampil permanen dan menempel saat scroll */
+        /* Shell aplikasi: clip (bukan hidden) agar position: sticky sidebar tetap bekerja */
+        .sinau-app-shell {
+            display: flex;
+            min-height: 100vh;
+            overflow-x: clip;
+        }
+
+        /*
+         * Isi sidebar SELALU vertikal. Bootstrap (>= lg) memberi
+         * ".offcanvas-lg .offcanvas-body { display:flex; flex-grow:0; padding:0 }"
+         * tanpa flex-direction (default: row) -> isi jadi menyamping. Ditimpa di sini.
+         */
+        .sinau-sidebar.offcanvas-lg .offcanvas-body.sinau-sidebar-inner {
+            display: flex;
+            flex-direction: column;
+            flex: 1 1 auto;
+            width: 100%;
+            height: 100%;
+            min-height: 0;
+            padding: 1rem 0.875rem;
+            overflow: hidden;
+        }
+
+        .sinau-sidebar .sinau-sidebar-brand,
+        .sinau-sidebar .sinau-sidebar-footer {
+            flex: 0 0 auto;
+        }
+
+        .sinau-sidebar .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            color: rgba(255, 255, 255, 0.82);
+            border-radius: 0.5rem;
+        }
+
+        /* Desktop (>= lg): sidebar tampil permanen, menempel saat scroll, dan bisa dibuka/tutup */
         @media (min-width: 992px) {
             .sinau-sidebar.offcanvas-lg {
                 position: sticky !important;
                 top: 0;
                 z-index: 1030;
+                display: flex;
+                flex-direction: column;
                 flex: 0 0 var(--sinau-sidebar-width);
                 width: var(--sinau-sidebar-width) !important;
                 height: 100vh !important;
@@ -277,6 +315,48 @@
                 visibility: visible !important;
                 transform: none !important;
                 background-color: var(--sinau-primary) !important;
+                transition: margin-left 0.25s ease, visibility 0.25s ease;
+            }
+
+            /* Ditutup: sidebar bergeser keluar penuh, konten utama (flex-grow-1) melebar */
+            .sinau-sidebar.offcanvas-lg.is-collapsed {
+                margin-left: calc(-1 * var(--sinau-sidebar-width));
+                visibility: hidden !important;
+            }
+
+            /*
+             * Gradasi putih kecil (±260px) HANYA di pojok kiri atas, HANYA saat sidebar ditutup,
+             * agar pita pojok kiri atas bg.jpeg tidak menimpa judul. Bagian lain bg.jpeg
+             * (watermark UNBUD & pita kanan bawah) tidak tersentuh sama sekali.
+             */
+            .sinau-app-main {
+                position: relative;
+            }
+
+            .sinau-app-main > * {
+                position: relative;
+                z-index: 1;
+            }
+
+            .sinau-app-main::before {
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 0;
+                z-index: 0;
+                width: 260px;
+                height: 260px;
+                pointer-events: none;
+                background: radial-gradient(circle at top left,
+                        rgba(255, 255, 255, 0.95) 0%,
+                        rgba(255, 255, 255, 0.8) 40%,
+                        rgba(255, 255, 255, 0) 72%);
+                opacity: 0;
+                transition: opacity 0.25s ease;
+            }
+
+            .sinau-sidebar.offcanvas-lg.is-collapsed + .sinau-app-main::before {
+                opacity: 1;
             }
         }
 
@@ -300,22 +380,30 @@
         : collect();
     @endphp
 
-    <div class="d-flex overflow-x-hidden">
-        <!-- Sidebar Desktop (dapat dibuka/tutup) -->
-        <aside id="desktopSidebar" class="sinau-sidebar d-none d-lg-flex flex-column p-3 flex-shrink-0">
-            <div class="d-flex align-items-center justify-content-between gap-2 px-2 py-2 mb-3 border-bottom border-light border-opacity-25">
-                <div class="d-flex align-items-center gap-2">
-                    <i class="bi bi-mortarboard-fill fs-4" aria-hidden="true"></i>
-                    <div>
-                        <div class="fw-bold lh-sm">LMS SINAU</div>
-                        <small class="text-white-50">UNBUD</small>
-                    </div>
+    <div class="sinau-app-shell">
+        <!-- Sidebar: satu markup untuk desktop (sticky, bisa dibuka/tutup) & mobile (offcanvas < lg) -->
+        <aside class="sinau-sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="appSidebar" aria-labelledby="appSidebarLabel">
+            <div class="offcanvas-body sinau-sidebar-inner">
+                <!-- 1. Header logo UNBUD -->
+                <div class="sinau-sidebar-brand">
+                    <a href="{{ route($authUser->dashboardRoute()) }}" class="sinau-brand-link">
+                        <span class="sinau-brand-logo">
+                            <img src="{{ asset('images/favicon.png') }}" alt="Logo Universitas Budiman" width="40" height="40">
+                        </span>
+                        <span class="sinau-brand-text">
+                            <span class="sinau-brand-title" id="appSidebarLabel">LMS SINAU</span>
+                            <span class="sinau-brand-subtitle">UNBUD</span>
+                        </span>
+                    </a>
+                    <button type="button" class="btn-close btn-close-white d-lg-none" data-bs-dismiss="offcanvas" data-bs-target="#appSidebar" aria-label="Tutup menu navigasi"></button>
                 </div>
 
-                <nav aria-label="Navigasi Utama" class="sinau-sidebar-nav">
+                <!-- 2. Daftar menu navigasi (flex-grow, scroll bila penuh) -->
+                <nav aria-label="Navigasi Utama" class="sinau-sidebar-nav flex-grow-1">
                     @include('layouts.partials.sidebar-links', ['role' => $role])
                 </nav>
 
+                <!-- 3. Tahun Akademik & 4. Logout -->
                 <div class="sinau-sidebar-footer">
                     <div class="sinau-academic-year">
                         <i class="bi bi-calendar3" aria-hidden="true"></i>
@@ -332,13 +420,6 @@
                         </button>
                     </form>
                 </div>
-                <form method="POST" action="{{ route('logout') }}">
-                    @csrf
-                    <button type="submit" id="sidebarLogoutBtn" class="btn btn-outline-light w-100 d-flex align-items-center justify-content-center gap-2 btn-sm py-2">
-                        <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
-                        <span>Keluar (Logout)</span>
-                    </button>
-                </form>
             </div>
         </aside>
 
@@ -360,7 +441,7 @@
                         class="btn btn-outline-secondary btn-sm d-none d-lg-inline-flex align-items-center justify-content-center"
                         type="button"
                         aria-expanded="true"
-                        aria-controls="desktopSidebar"
+                        aria-controls="appSidebar"
                         title="Tutup sidebar navigasi"
                         aria-label="Buka atau tutup sidebar navigasi">
                         <i class="bi bi-layout-sidebar-inset fs-6" aria-hidden="true"></i>
@@ -471,32 +552,42 @@
         @endif
     </div>
 
-    <!-- Sidebar Mobile Offcanvas -->
-    <div class="offcanvas offcanvas-start sinau-sidebar text-white" tabindex="-1" id="mobileSidebar" aria-labelledby="mobileSidebarLabel">
-        <div class="offcanvas-header border-bottom border-light border-opacity-25">
-            <h2 class="offcanvas-title fs-5 fw-bold" id="mobileSidebarLabel">LMS SINAU &ndash; UNBUD</h2>
-            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Tutup"></button>
-        </div>
-        <div class="offcanvas-body d-flex flex-column">
-            <div class="flex-grow-1">
-                @include('layouts.partials.sidebar-links', ['role' => $role])
-            </div>
-            <form method="POST" action="{{ route('logout') }}" class="mt-3">
-                @csrf
-                <button type="submit" class="btn btn-outline-light w-100 d-flex align-items-center justify-content-center gap-2">
-                    <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
-                    <span>Keluar (Logout)</span>
-                </button>
-            </form>
-        </div>
-    </div>
-
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
     <script src="{{ asset('js/sinau-auth.js') }}"></script>
     <script>
         document.querySelectorAll('.toast').forEach((el) => {
             new bootstrap.Toast(el).show();
         });
+
+        // Buka/tutup sidebar khusus desktop (>= lg). Mobile tetap memakai offcanvas Bootstrap.
+        (() => {
+            const sidebar = document.getElementById('appSidebar');
+            const toggleBtn = document.getElementById('sidebarToggleBtn');
+            const storageKey = 'sinau_sidebar_collapsed';
+            if (!sidebar || !toggleBtn) return;
+
+            const applyState = (collapsed) => {
+                sidebar.classList.toggle('is-collapsed', collapsed);
+                toggleBtn.setAttribute('aria-expanded', String(!collapsed));
+                toggleBtn.setAttribute('title', collapsed ? 'Buka sidebar navigasi' : 'Tutup sidebar navigasi');
+            };
+
+            try {
+                applyState(localStorage.getItem(storageKey) === 'true');
+            } catch (e) {
+                applyState(false);
+            }
+
+            toggleBtn.addEventListener('click', () => {
+                const next = !sidebar.classList.contains('is-collapsed');
+                applyState(next);
+                try {
+                    localStorage.setItem(storageKey, String(next));
+                } catch (e) {
+                    // localStorage tidak tersedia: abaikan
+                }
+            });
+        })();
     </script>
 </body>
 
