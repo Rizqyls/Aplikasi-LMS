@@ -11,7 +11,7 @@
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h1 class="h5 fw-bold mb-0">Daftar Kelas yang Diampu</h1>
         <a href="{{ route('dosen.classrooms.create') }}" class="btn btn-sinau-primary btn-sm">
-            <i class="bi bi-plus-lg me-1" aria-hidden="true"></i> + Buat Kelas Baru
+            <i class="bi bi-plus-lg me-1" aria-hidden="true"></i> Buat Kelas Baru
         </a>
     </div>
 
@@ -44,7 +44,7 @@
         @empty
             <div class="col-12">
                 <div class="card border-0 shadow-sm p-4 text-center text-muted small">
-                    Belum ada kelas yang dibuat. Klik tombol "+ Buat Kelas Baru" untuk memulai.
+                    Belum ada kelas yang dibuat. Klik tombol "Buat Kelas Baru" untuk memulai.
                 </div>
             </div>
         @endforelse
