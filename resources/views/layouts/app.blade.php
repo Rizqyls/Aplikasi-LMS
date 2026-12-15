@@ -177,6 +177,36 @@
         document.querySelectorAll('.toast').forEach((el) => {
             new bootstrap.Toast(el).show();
         });
+
+        // Buka/tutup sidebar khusus desktop (>= lg). Mobile tetap memakai offcanvas Bootstrap.
+        (() => {
+            const sidebar = document.getElementById('appSidebar');
+            const toggleBtn = document.getElementById('sidebarToggleBtn');
+            const storageKey = 'sinau_sidebar_collapsed';
+            if (!sidebar || !toggleBtn) return;
+
+            const applyState = (collapsed) => {
+                sidebar.classList.toggle('is-collapsed', collapsed);
+                toggleBtn.setAttribute('aria-expanded', String(!collapsed));
+                toggleBtn.setAttribute('title', collapsed ? 'Buka sidebar navigasi' : 'Tutup sidebar navigasi');
+            };
+
+            try {
+                applyState(localStorage.getItem(storageKey) === 'true');
+            } catch (e) {
+                applyState(false);
+            }
+
+            toggleBtn.addEventListener('click', () => {
+                const next = !sidebar.classList.contains('is-collapsed');
+                applyState(next);
+                try {
+                    localStorage.setItem(storageKey, String(next));
+                } catch (e) {
+                    // localStorage tidak tersedia: abaikan
+                }
+            });
+        })();
     </script>
     <footer class="sinau-footer text-center pb-4 px-3">
         &copy; {{ date('Y') }} Sinau &ndash; Universitas Budiman (UNBUD). 
