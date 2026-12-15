@@ -182,7 +182,7 @@
         @endif
     </div>
 
-    <!-- Sidebar Mobile Offcanvas -->
+    <!--- Sidebar Mobile Offcanvas --->
     <div class="offcanvas offcanvas-start sinau-sidebar text-white" tabindex="-1" id="mobileSidebar" aria-labelledby="mobileSidebarLabel">
         <div class="offcanvas-header border-bottom border-light border-opacity-25">
             <h2 class="offcanvas-title fs-5 fw-bold" id="mobileSidebarLabel">LMS SINAU &ndash; UNBUD</h2>
